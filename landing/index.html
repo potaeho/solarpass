@@ -184,9 +184,12 @@ document.addEventListener('DOMContentLoaded', async function() {
     // ── Supabase injection ─────────────────────────────
     (function(){
       var sb = document.createElement('script');
-      sb.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0';
-      sb.integrity = 'sha384-xPlYsSCG/gQjLwknZeAPdZpraBh7KIZ+GVbdBo3yzz8sCINvO7Kj215CUGYANena';
+      sb.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js';
+      sb.integrity = 'sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p';
       sb.crossOrigin = 'anonymous';
+      sb.onerror = function(){
+        alert('신청 기능을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.');
+      };
       sb.onload = function(){
         var db = supabase.createClient(
           'https://iuvqwfthimenieqxalqj.supabase.co',

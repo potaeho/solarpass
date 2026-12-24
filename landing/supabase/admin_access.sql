@@ -26,13 +26,16 @@ create policy "anyone can sign up" on public.signups
 -- 익명 insert로 임의의 값·과도한 길이가 들어오지 않도록 제한한다.
 -- 허용 목록은 landing/index.html 신청 폼의 체크박스 값(land_owner/searching/in_progress/professional)과 일치해야 하며,
 -- 예전 폼에서 쓰던 값(site_searching 등)은 기존 행 호환을 위해 함께 허용한다.
+-- 같은 값 반복으로 배열을 무한정 키우지 못하도록 원소 수를 8개 이하로 제한한다.
 -- not valid: 기존 행은 검사하지 않고 새 insert/update부터 적용한다(기존 행 정리 후 validate constraint 가능).
 alter table public.signups drop constraint if exists signups_interests_allowlist;
 alter table public.signups add constraint signups_interests_allowlist
-  check (interests is null or interests <@ array[
-    'land_owner','searching','in_progress','professional',
-    'site_searching','multi_project','nationwide','direct'
-  ]::text[]) not valid;
+  check (interests is null or (
+    cardinality(interests) <= 8 and interests <@ array[
+      'land_owner','searching','in_progress','professional',
+      'site_searching','multi_project','nationwide','direct'
+    ]::text[]
+  )) not valid;
 
 alter table public.signups drop constraint if exists signups_text_len;
 alter table public.signups add constraint signups_text_len
@@ -54,7 +57,7 @@ security definer
 set search_path = ''
 as $$ select exists (select 1 from public.admin_users a where a.user_id = (select auth.uid())) $$;
 
-revoke all on function public.is_admin() from public;
+revoke all on function public.is_admin() from public, anon;
 grant execute on function public.is_admin() to authenticated;
 
 drop policy if exists "admins can read signups" on public.signups;
