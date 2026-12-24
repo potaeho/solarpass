@@ -184,7 +184,9 @@ document.addEventListener('DOMContentLoaded', async function() {
     // ── Supabase injection ─────────────────────────────
     (function(){
       var sb = document.createElement('script');
-      sb.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+      sb.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0';
+      sb.integrity = 'sha384-xPlYsSCG/gQjLwknZeAPdZpraBh7KIZ+GVbdBo3yzz8sCINvO7Kj215CUGYANena';
+      sb.crossOrigin = 'anonymous';
       sb.onload = function(){
         var db = supabase.createClient(
           'https://iuvqwfthimenieqxalqj.supabase.co',
